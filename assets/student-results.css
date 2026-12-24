@@ -1,0 +1,39 @@
+/* Student result system — isolated styles; uses the site's existing design tokens. */
+#sr-actions{position:fixed;top:82px;right:14px;z-index:85;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#sr-actions .sr-action{border:1px solid #d4a62a;border-radius:999px;padding:9px 15px;font:600 14px inherit;cursor:pointer;color:#2b2108;background:linear-gradient(110deg,#8a6411,#f6d77a 45%,#fff3c4 50%,#d4a62a 60%,#8a6411);background-size:220% 100%;box-shadow:0 4px 16px #0002;animation:sr-gold 4s linear infinite}
+#sr-actions .sr-action.secondary{background:var(--g,#0d5c46);color:#fff;border-color:var(--gold,#b8923a);animation:none}
+@keyframes sr-gold{to{background-position:-220% 0}}
+#sr-dialog{width:min(760px,calc(100vw - 24px));max-width:760px;max-height:88vh;overflow:auto;border:1px solid var(--gold,#b8923a);border-radius:20px;padding:0;background:var(--card,#fff);color:var(--tx,#1d2b27);box-shadow:0 24px 80px #0005}
+#sr-dialog::backdrop{background:#061c16b8;backdrop-filter:blur(3px)}
+#sr-dialog .sr-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:var(--g,#0d5c46);color:#fff;border-bottom:2px solid var(--gold,#b8923a)}
+#sr-dialog .sr-head h2{margin:0;color:#fff;font-size:1.25rem}
+#sr-dialog .sr-close{border:0;border-radius:50%;width:38px;height:38px;background:#ffffff20;color:#fff;font-size:24px;cursor:pointer}
+#sr-dialog .sr-body{padding:20px}
+#sr-dialog .sr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#sr-dialog .sr-field{margin:0 0 12px}
+#sr-dialog label{display:block;font-weight:600;margin:0 0 5px}
+#sr-dialog input,#sr-dialog textarea,#sr-dialog select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--bd,#e6e1d3);border-radius:10px;background:var(--bg,#faf8f2);color:var(--tx,#1d2b27);font:inherit}
+#sr-dialog textarea{min-height:110px;resize:vertical}
+#sr-dialog input:focus,#sr-dialog textarea:focus{outline:2px solid var(--gold,#b8923a);border-color:var(--gold,#b8923a)}
+#sr-dialog .sr-btn{border:0;border-radius:999px;padding:10px 17px;margin:4px 5px 4px 0;background:var(--g,#0d5c46);color:#fff;font:600 14px inherit;cursor:pointer}
+#sr-dialog .sr-btn.gold{background:linear-gradient(135deg,#b8923a,#f0d68e);color:#2b2108}
+#sr-dialog .sr-btn.ghost{background:transparent;border:1px solid var(--bd,#e6e1d3);color:var(--tx,#1d2b27)}
+#sr-dialog .sr-btn.danger{background:#a52c2c}
+#sr-dialog .sr-btn:disabled{opacity:.55;cursor:wait}
+#sr-dialog .sr-message{min-height:1.5em;margin:8px 0;color:var(--mut,#5d6b66);font-size:.94rem}
+#sr-dialog .sr-error{color:#b42318}
+#sr-dialog .sr-card{border:1px solid var(--bd,#e6e1d3);border-radius:14px;padding:14px;margin:12px 0;background:var(--card,#fff)}
+#sr-dialog .sr-card h3{margin:0 0 8px;color:var(--g,#0d5c46)}
+#sr-dialog .sr-meta{color:var(--mut,#5d6b66);font-size:.92rem}
+#sr-dialog .sr-table{width:100%;border-collapse:collapse;margin:10px 0}
+#sr-dialog .sr-table th{background:var(--g,#0d5c46);color:#fff;text-align:left}
+#sr-dialog .sr-table th,#sr-dialog .sr-table td{padding:9px;border:1px solid var(--bd,#e6e1d3)}
+#sr-dialog .sr-status{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:700;background:#e5f4e9;color:#176b35}
+#sr-dialog .sr-status.fail{background:#fde8e7;color:#a52c2c}
+#sr-dialog .sr-inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sr-dialog .sr-inline input[type=checkbox]{width:auto}
+#sr-dialog .sr-admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd,#e6e1d3);padding:9px 0}
+#sr-dialog .sr-admin-row:last-child{border:0}
+#sr-dialog .sr-empty{padding:18px;text-align:center;border:1px dashed var(--bd,#e6e1d3);border-radius:12px;color:var(--mut,#5d6b66)}
+@media(max-width:620px){#sr-actions{top:76px;right:8px;gap:6px}#sr-actions .sr-action{padding:7px 11px;font-size:12px}#sr-dialog .sr-body{padding:15px}#sr-dialog .sr-grid{grid-template-columns:1fr}#sr-dialog .sr-head{padding:12px 15px}#sr-dialog .sr-table th,#sr-dialog .sr-table td{padding:7px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){#sr-actions .sr-action{animation:none}}
