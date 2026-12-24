@@ -37,3 +37,38 @@
 #sr-dialog .sr-empty{padding:18px;text-align:center;border:1px dashed var(--bd,#e6e1d3);border-radius:12px;color:var(--mut,#5d6b66)}
 @media(max-width:620px){#sr-actions{top:76px;right:8px;gap:6px}#sr-actions .sr-action{padding:7px 11px;font-size:12px}#sr-dialog .sr-body{padding:15px}#sr-dialog .sr-grid{grid-template-columns:1fr}#sr-dialog .sr-head{padding:12px 15px}#sr-dialog .sr-table th,#sr-dialog .sr-table td{padding:7px;font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){#sr-actions .sr-action{animation:none}}
+
+
+/* Diamond + gold finish for the Admin Login entry button */
+#sr-actions .sr-action:not(.secondary){
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #fff0b8;
+  color:#382400;
+  font-weight:800;
+  letter-spacing:.025em;
+  text-shadow:0 1px 0 #fff8d8;
+  background:
+    radial-gradient(circle at 12% 20%,#fff 0 1px,transparent 3px),
+    radial-gradient(circle at 82% 72%,#fff 0 1px,transparent 3px),
+    linear-gradient(115deg,#8d6410 0%,#f9e7a2 18%,#fffdf0 27%,#d4a62a 43%,#fff1b8 56%,#a87512 75%,#ffedaa 100%);
+  background-size:100% 100%,100% 100%,240% 100%;
+  box-shadow:0 0 7px #ffe89a,0 0 17px #d6aa36,0 4px 15px #0004,inset 0 1px 2px #fff;
+  animation:sr-gold 3s linear infinite,sr-diamond-glow 1.8s ease-in-out infinite alternate;
+}
+#sr-actions .sr-action:not(.secondary)::before{
+  content:"✧  ✦  ✧";position:absolute;inset:0;z-index:-1;
+  display:grid;place-items:center;color:#fff;opacity:.42;
+  font-size:1.1em;letter-spacing:.75em;pointer-events:none;
+  text-shadow:0 0 7px #fff,0 0 13px #fff;
+}
+#sr-actions .sr-action:not(.secondary):hover{
+  transform:translateY(-2px) scale(1.025);
+  box-shadow:0 0 11px #fff0b8,0 0 25px #d6aa36,0 6px 20px #0005;
+}
+@keyframes sr-diamond-glow{
+  from{filter:brightness(1);box-shadow:0 0 6px #ffe89a,0 0 13px #d6aa36,0 4px 15px #0004,inset 0 1px 2px #fff}
+  to{filter:brightness(1.13);box-shadow:0 0 10px #fff2c4,0 0 23px #f0cc69,0 4px 18px #0004,inset 0 1px 4px #fff}
+}
+@media(prefers-reduced-motion:reduce){
+  #sr-actions .sr-action:not(.secondary){animation:none}
+}
