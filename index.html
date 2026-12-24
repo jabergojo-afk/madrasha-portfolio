@@ -92,7 +92,8 @@ footer{background:#07281f;color:#cfe0d6;padding:60px 0 24px}footer h4{color:var(
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:12px;z-index:120;display:none;max-width:90%;text-align:center}
 .rp{position:fixed;inset:calc(68px + env(safe-area-inset-top,0px)) 0 0 0;background:var(--bg);z-index:45;overflow:auto;display:none;padding:34px 0 60px}.rp.on{display:block;animation:fd .4s}
 .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px;color:var(--mut)}.tbl-w{overflow-x:auto;margin-top:10px}table.rs{width:100%;border-collapse:collapse;min-width:420px}table.rs th{background:var(--g);color:#fff;padding:10px 12px;text-align:right;white-space:nowrap}table.rs td{padding:10px 12px;border-bottom:1px solid var(--bd)}
-</style></head>
+</style>  <link rel="stylesheet" href="assets/student-results.css">
+</head>
 <body>
 <header><div class="wrap nav">
 <a href="#home" class="brand"><span id="logoH"></span><span>জামিয়া দারুল ঈমান চাঁদপুর<small>বেগম মসজিদ দাওরায়ে হাদিস মাদরাসা</small></span></a>
@@ -355,4 +356,5 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 $$(".rv").forEach(e=>io.observe(e));
 setTimeout(()=>$$(".hero .rv").forEach(e=>e.classList.add("in")),50);
 $$("[data-c]").forEach(el=>{const t=+el.dataset.c;let n=0;const id=setInterval(()=>{n++;el.textContent=n.toLocaleString("bn-BD");if(n>=t)clearInterval(id)},90)});
-</script></body></html>
+</script>  <script type="module" src="assets/student-results.js"></script>
+</body></html>
