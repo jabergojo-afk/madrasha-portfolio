@@ -238,6 +238,11 @@ actions.querySelector("#sr-login").addEventListener("click",async()=>{
   try { const {admin}=await getUserAndAdmin(); if(admin) await showDashboard(); else showAuth(); }
   catch { showAuth(); }
 });
+/* Route direct #result visits into the Supabase-backed search as well. */
+if (location.hash === "#result") {
+  history.replaceState(null, "", location.pathname + location.search);
+  showResults();
+}
 /* Use the existing site's Results navigation link without replacing the original page sections. */
 document.querySelectorAll('a[href="#result"]').forEach(link=>{
   link.addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname+location.search);showResults();});
