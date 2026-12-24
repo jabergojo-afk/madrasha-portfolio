@@ -87,7 +87,7 @@ async function showResults() {
 async function showAuth() {
   open("Admin Login", '<p>অনুমোদিত প্রশাসকরা Gmail ও পাসওয়ার্ড দিয়ে লগইন করুন।</p>'+
     '<form id="sr-login-form">'+field("sr-email","Gmail ঠিকানা","email","","required autocomplete=username")+
-    field("sr-password","পাসওয়ার্ড","password","","required autocomplete=current-password")+
+    field("sr-password","পাসওয়ার্ড","password","","required autocomplete=current-password placeholder=\"Enter Admin Password\"")+
     '<div class="sr-inline"><button class="sr-btn gold" type="submit">লগইন</button><button class="sr-btn ghost" type="button" id="sr-register">প্রথমবার? অ্যাকাউন্ট তৈরি</button></div></form>'+
     messageBlock+'<p class="sr-meta">অ্যাকাউন্ট তৈরি করলে ইমেইল যাচাই করতে হবে। Main Admin অনুমোদন না দেওয়া পর্যন্ত নতুন অ্যাকাউন্টের কোনো প্রশাসনিক ক্ষমতা থাকবে না।</p>');
   content.querySelector("#sr-login-form").addEventListener("submit", async e => {
