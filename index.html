@@ -116,8 +116,11 @@ footer li button{background:none;border:0;padding:0;color:inherit;font:inherit;c
 @keyframes gleam{0%{transform:translateX(-130%) skewX(-20deg)}45%,100%{transform:translateX(330%) skewX(-20deg)}}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){.btn::after,.btn::before{display:none}}
+/* Android app WebView-তে শুধু ডাউনলোড বাটন লুকানো */
+body.is-android-webview [data-app-download]{display:none!important}
 </style></head>
 <body>
+<script>if(/Android/i.test(navigator.userAgent)&&(/;\s*wv\)/i.test(navigator.userAgent)||(/Version\/4\.0/i.test(navigator.userAgent)&&/Chrome\//i.test(navigator.userAgent))))document.body.classList.add("is-android-webview");</script>
 <header><div class="wrap nav">
 <a href="#home" class="brand"><span id="logoH"></span><span>জামিয়া দারুল ঈমান চাঁদপুর<small>বেগম মসজিদ দাওরায়ে হাদিস মাদরাসা</small></span></a>
 <nav id="nav"><ul>
@@ -135,7 +138,7 @@ footer li button{background:none;border:0;padding:0;color:inherit;font:inherit;c
 <h1>জামিয়া দারুল ঈমান চাঁদপুর<span>(বেগম মসজিদ দাওরায়ে হাদিস মাদরাসা)</span></h1>
 <p>আসসালামু আলাইকুম। কুরআন, হাদিস ও দ্বীনি ইলমের আলোয় আলোকিত একটি শিক্ষাঙ্গনে আপনাকে স্বাগতম। ইকরা, নাজেরা, হিফজ ও কিতাব বিভাগে সুশৃঙ্খল পরিবেশে ইসলামী শিক্ষা ও নৈতিক গঠনের লক্ষ্য নিয়ে আমরা পথ চলছি।</p>
 <div class="btns">
-<a class="btn b4" href="./%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%81%E0%A6%B2%20%E0%A6%88%E0%A6%AE%E0%A6%BE%E0%A6%A8.apk" download="jamia-darul-iman.apk" aria-label="জামিয়া দারুল ঈমান অ্যাপ ডাউনলোড করুন">⬇ অ্যাপ ডাউনলোড</a>
+<a class="btn b4" href="./%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%A6%E0%A6%BE%E0%A6%B0%E0%A7%81%E0%A6%B2%20%E0%A6%88%E0%A6%AE%E0%A6%BE%E0%A6%A8.apk" download="jamia-darul-iman.apk" data-app-download aria-label="জামিয়া দারুল ঈমান অ্যাপ ডাউনলোড করুন">⬇ অ্যাপ ডাউনলোড</a>
 <button class="btn b1" data-adm>ভর্তি আবেদন করুন</button>
 <a class="btn b1" href="#result">রেজাল্ট</a>
 <a class="btn b3" href="#about">মাদরাসা সম্পর্কে জানুন</a>
