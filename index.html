@@ -143,13 +143,14 @@ body.is-android-webview [data-app-download]{display:none!important}
 <script>if(/Android/i.test(navigator.userAgent)&&(/;\s*wv\)/i.test(navigator.userAgent)||(/Version\/4\.0/i.test(navigator.userAgent)&&/Chrome\//i.test(navigator.userAgent))))document.body.classList.add("is-android-webview");</script>
 <div id="brandIntro" aria-label="জামিয়া দারুল ঈমান">
   <div class="intro-core">
-    <div class="intro-logo-wrap"><img id="introLogo" alt="জামিয়া দারুল ঈমানের লোগো"></div>
+    <div class="intro-logo-wrap"><img id="introLogo" alt="জামিয়া দারুল ঈমানের লোগো" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2247%22 fill=%22%230d5c46%22 stroke=%22%23e2c275%22 stroke-width=%224%22/%3E%3Cpath d=%22M50 14 34 42h32zM28 43h44v29H28z%22 fill=%22%23e2c275%22/%3E%3Cpath d=%22M43 72V57a7 7 0 0 1 14 0v15z%22 fill=%22%230d5c46%22/%3E%3C/svg%3E"></div>
     <div class="intro-kicker">WELCOME TO</div>
     <div class="intro-title">জামিয়া দারুল ঈমান চাঁদপুর</div>
     <div class="intro-sub">বেগম মসজিদ দাওরায়ে হাদিস মাদরাসা</div>
     <div class="intro-line"></div>
   </div>
 </div>
+<script>(function(){var intro=document.getElementById("brandIntro");if(intro){setTimeout(function(){intro.classList.add("intro-out");},3000);setTimeout(function(){intro.remove();},3700);}})();</script>
 <header><div class="wrap nav">
 <a href="#home" class="brand"><span id="logoH"></span><span>জামিয়া দারুল ঈমান চাঁদপুর<small>বেগম মসজিদ দাওরায়ে হাদিস মাদরাসা</small></span></a>
 <nav id="nav"><ul>
