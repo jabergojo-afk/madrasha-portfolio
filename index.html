@@ -174,7 +174,6 @@ body.is-android-webview [data-app-download]{display:none!important}
 <a class="btn b5" data-fb target="_blank" rel="noopener">ফেসবুক পেজ দেখুন</a>
 <a class="btn b3" href="#contact">যোগাযোগ করুন</a>
 <a class="btn b4" data-wa="office" target="_blank" rel="noopener">WhatsApp</a>
-<button class="btn b1" type="button" id="donateOpen">মাদ্রাসা মসজিদে দান করুন</button>
 </div>
 <div class="stats"><div><b data-c="4">৪</b><span>শিক্ষা বিভাগ</span></div><div><b data-c="11">১১</b><span>কিতাব জামাত</span></div><div><b data-c="4">৪</b><span>হিফজ অপশন</span></div></div>
 </div></div></section>
@@ -258,18 +257,6 @@ body.is-android-webview [data-app-download]{display:none!important}
 <a class="btn b6" data-dir target="_blank" rel="noopener">ম্যাপে পথ দেখুন</a></div>
 <p style="font-size:.9rem;color:var(--mut)" id="mailRow"></p></div>
 <div class="map rv" id="map"></div></div></div></section>
-
-<div class="md" id="donateModal" aria-hidden="true"><div class="mb" style="max-width:560px"><button class="x" id="donateClose" aria-label="বন্ধ">×</button>
-<h2 style="text-align:center;color:var(--g)">মাদ্রাসা ও মসজিদে দান করুন</h2>
-<p style="text-align:center;color:var(--mut)">অনুদানের পরিমাণ ও পেমেন্ট মাধ্যম নির্বাচন করুন।</p>
-<label for="donateAmount">অনুদানের পরিমাণ (টাকা)</label><select id="donateAmount"><option value="100">১০০ টাকা</option><option value="200">২০০ টাকা</option><option value="500" selected>৫০০ টাকা</option><option value="1000">১,০০০ টাকা</option><option value="2000">২,০০০ টাকা</option><option value="5000">৫,০০০ টাকা</option><option value="custom">নিজের পরিমাণ লিখুন</option></select>
-<div id="customAmountWrap" style="display:none"><label for="customAmount">টাকার পরিমাণ</label><input id="customAmount" type="number" min="1" max="10000000" inputmode="numeric" placeholder="টাকার পরিমাণ লিখুন"></div>
-<label for="donateMethod">পেমেন্ট মাধ্যম</label><select id="donateMethod"><option value="bkash">bKash</option><option value="nagad">Nagad</option></select>
-<div class="note"><b>Send Money নম্বর</b><p style="margin:6px 0;font-size:1.1rem"><b>01979646702</b></p><small>শুধু মাদরাসার অফিসের নম্বর রাখা হয়েছে। Send Money অ্যাপ খুললে এই নম্বর ও নির্বাচিত টাকার পরিমাণ ব্যবহার করুন।</small></div>
-<p id="donateError" class="err" role="alert"></p>
-<button class="btn b2" type="button" id="donateSubmit">নির্বাচিত অ্যাপে Send Money করুন</button>
-<p style="font-size:.85rem;color:var(--mut);margin-top:12px">নোট: অ্যাপ খুলে নম্বর ও টাকার পরিমাণ দেখে নিজে PIN দিয়ে লেনদেন সম্পন্ন করবেন। এই ওয়েবসাইট থেকে স্বয়ংক্রিয়ভাবে টাকা কাটা হবে না।</p>
-</div></div>
 </main>
 
 <footer><div class="wrap"><div class="fg">
@@ -478,6 +465,4 @@ function onScroll(){if(busy)return;busy=true;requestAnimationFrame(()=>{const m=
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 setTimeout(()=>$$(".hero .rv").forEach(e=>e.classList.add("in")),50);
 $$(".stats [data-c]").forEach(el=>{const t=+el.dataset.c;let n=0;const id=setInterval(()=>{n++;el.textContent=n.toLocaleString("bn-BD");if(n>=t)clearInterval(id)},90)});
-
-/* Donation flow: copy office number and launch selected wallet app. */
-(()=>{const $=id=>document.getElementById(id);const modal=$("donateModal");if(!modal)return;const close=()=>{modal.classList.remove("on");document.body.style.overflow=""};$("donateOpen").onclick=()=>{modal.classList.add("on");document.body.style.overflow="hidden"};$("donateClose").onclick=close;modal.addEventListener("click",e=>{if(e.target===modal)close()});$("donateAmount").onchange=()=>{$("customAmountWrap").style.display=$("donateAmount").value==="custom"?"block":"none"};$("donateSubmit").onclick=()=>{const choice=$("donateAmount").value;const amount=choice==="custom"?Number($("customAmount").value):Number(choice);const err=$("donateError");if(!Number.isFinite(amount)||amount<1||amount>10000000){err.textContent="সঠিক অনুদানের পরিমাণ লিখুন।";return}err.textContent="";const method=$("donateMethod").value;const pkg=method==="bkash"?"com.bKash.customerapp":"com.konasl.nagad";const store=method==="bkash"?"https://play.google.com/store/apps/details?id=com.bKash.customerapp":"https://play.google.com/store/apps/details?id=com.konasl.nagad";const intent="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package="+pkg+";S.browser_fallback_url="+encodeURIComponent(store)+";end";if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText("01979646702").catch(()=>{});if(/Android/i.test(navigator.userAgent)){window.location.href=intent}else if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){window.open(method==="bkash"?"https://apps.apple.com/bn/app/bkash/id1351183172":store,"_blank","noopener")}else{window.open(store,"_blank","noopener")} };})();\r\n</script></body></html>
+</script></body></html>
