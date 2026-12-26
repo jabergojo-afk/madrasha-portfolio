@@ -118,9 +118,38 @@ footer li button{background:none;border:0;padding:0;color:inherit;font:inherit;c
 @media(prefers-reduced-motion:reduce){.btn::after,.btn::before{display:none}}
 /* Android app WebView-তে শুধু ডাউনলোড বাটন লুকানো */
 body.is-android-webview [data-app-download]{display:none!important}
+
+/* Lightweight cinematic madrasa intro */
+#brandIntro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 43%,#17694e 0%,#0a382d 42%,#031a15 100%);color:#fff;opacity:1;visibility:visible}
+#brandIntro:before{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg,transparent 0 18%,rgba(226,194,117,.13) 20%,transparent 23% 45%,rgba(255,255,255,.08) 48%,transparent 51% 73%,rgba(226,194,117,.12) 76%,transparent 79%);animation:intro-rays 12s linear infinite}
+#brandIntro:after{content:"";position:absolute;width:min(76vw,390px);aspect-ratio:1;border:1px solid rgba(226,194,117,.48);border-radius:50%;box-shadow:0 0 0 12px rgba(226,194,117,.035),0 0 65px rgba(226,194,117,.18);animation:intro-ring 2.8s ease-out both}
+.intro-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;animation:intro-core 2.9s cubic-bezier(.16,.8,.22,1) both}
+.intro-logo-wrap{width:clamp(112px,27vw,164px);aspect-ratio:1;border-radius:50%;padding:7px;background:linear-gradient(135deg,#fff0b9,#b78a31,#fff4c8,#a87925);box-shadow:0 0 22px rgba(255,220,130,.55),0 0 75px rgba(226,194,117,.28);animation:intro-logo 2.7s cubic-bezier(.16,.8,.22,1) both}
+.intro-logo-wrap img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%;background:#fff}
+.intro-kicker{margin-top:28px;color:#f4d98d;letter-spacing:.22em;font:600 11px/1.5 system-ui,sans-serif;opacity:0;animation:intro-text .55s 1s ease-out forwards}
+.intro-title{margin:8px 0 0;color:#fff;font-family:'Hind Siliguri','Noto Serif Bengali',serif;font-size:clamp(22px,5.7vw,34px);font-weight:700;text-shadow:0 2px 18px rgba(0,0,0,.35);opacity:0;animation:intro-text .65s 1.18s ease-out forwards}
+.intro-sub{margin-top:4px;color:#e8d6a5;font:500 12px/1.7 'Hind Siliguri',sans-serif;opacity:0;animation:intro-text .6s 1.38s ease-out forwards}
+.intro-line{width:0;height:2px;margin-top:18px;background:linear-gradient(90deg,transparent,#f6df9e,transparent);animation:intro-line .8s 1.45s ease-out forwards}
+#brandIntro.intro-out{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+@keyframes intro-rays{to{transform:rotate(360deg)}}
+@keyframes intro-ring{0%{transform:scale(.55);opacity:0}45%{opacity:1}100%{transform:scale(1.12);opacity:.45}}
+@keyframes intro-core{0%{transform:translateY(24px);opacity:0}30%{opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes intro-logo{0%{transform:scale(.35) rotate(-28deg);filter:brightness(2.1);opacity:0}55%{transform:scale(1.08) rotate(5deg);filter:brightness(1.25);opacity:1}100%{transform:scale(1) rotate(0);filter:brightness(1);opacity:1}}
+@keyframes intro-text{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes intro-line{to{width:min(62vw,240px)}}
+@media(prefers-reduced-motion:reduce){#brandIntro:before,#brandIntro:after,.intro-core,.intro-logo-wrap,.intro-kicker,.intro-title,.intro-sub,.intro-line{animation:none;opacity:1;transform:none;filter:none}#brandIntro.intro-out{transition:none}}
 </style></head>
 <body>
 <script>if(/Android/i.test(navigator.userAgent)&&(/;\s*wv\)/i.test(navigator.userAgent)||(/Version\/4\.0/i.test(navigator.userAgent)&&/Chrome\//i.test(navigator.userAgent))))document.body.classList.add("is-android-webview");</script>
+<div id="brandIntro" aria-label="জামিয়া দারুল ঈমান">
+  <div class="intro-core">
+    <div class="intro-logo-wrap"><img id="introLogo" alt="জামিয়া দারুল ঈমানের লোগো"></div>
+    <div class="intro-kicker">WELCOME TO</div>
+    <div class="intro-title">জামিয়া দারুল ঈমান চাঁদপুর</div>
+    <div class="intro-sub">বেগম মসজিদ দাওরায়ে হাদিস মাদরাসা</div>
+    <div class="intro-line"></div>
+  </div>
+</div>
 <header><div class="wrap nav">
 <a href="#home" class="brand"><span id="logoH"></span><span>জামিয়া দারুল ঈমান চাঁদপুর<small>বেগম মসজিদ দাওরায়ে হাদিস মাদরাসা</small></span></a>
 <nav id="nav"><ul>
@@ -316,6 +345,10 @@ const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clea
 const logoSvg='<svg viewBox="0 0 64 64" aria-label="লোগো"><circle cx="32" cy="32" r="30" fill="#0d5c46" stroke="#e2c275" stroke-width="3"/><path d="M32 12c-8 6-12 12-12 18h24c0-6-4-12-12-18z" fill="#e2c275"/><rect x="20" y="30" width="24" height="16" fill="#e2c275"/><path d="M28 46v-8a4 4 0 018 0v8z" fill="#0d5c46"/><circle cx="32" cy="9" r="2" fill="#e2c275"/></svg>';
 const logo=`<img src="${IMG.logo}" alt="জামিয়া দারুল ঈমান চাঁদপুর-এর লোগো">`;
 $("#logoH").innerHTML=logo;$("#logoF").innerHTML=logo;$("#logoHero").innerHTML=`<div class="logo" style="width:96px;height:96px">${logo}</div>`;
+const introLogo=$("#introLogo"),intro=$("#brandIntro");
+if(introLogo)introLogo.src=IMG.logo;
+if(intro){setTimeout(()=>intro.classList.add("intro-out"),2850);setTimeout(()=>intro.remove(),3450);}
+
 $$("#logoHero svg,#logoHero img").forEach(e=>{e.style.cssText="width:96px;height:96px;border-radius:50%;margin-bottom:12px;box-shadow:0 0 0 3px #e2c275;object-fit:cover;display:block"});
 $$("[data-img]").forEach(i=>i.src=IMG[i.dataset.img]);$("#heroImg").src=IMG.g1;
 /* contact links */
