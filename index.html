@@ -174,6 +174,7 @@ body.is-android-webview [data-app-download]{display:none!important}
 <a class="btn b5" data-fb target="_blank" rel="noopener">ফেসবুক পেজ দেখুন</a>
 <a class="btn b3" href="#contact">যোগাযোগ করুন</a>
 <a class="btn b4" data-wa="office" target="_blank" rel="noopener">WhatsApp</a>
+<button class="btn b1" type="button" id="donateOpen">মাদ্রাসা মসজিদে দান করুন</button>
 </div>
 <div class="stats"><div><b data-c="4">৪</b><span>শিক্ষা বিভাগ</span></div><div><b data-c="11">১১</b><span>কিতাব জামাত</span></div><div><b data-c="4">৪</b><span>হিফজ অপশন</span></div></div>
 </div></div></section>
@@ -257,6 +258,20 @@ body.is-android-webview [data-app-download]{display:none!important}
 <a class="btn b6" data-dir target="_blank" rel="noopener">ম্যাপে পথ দেখুন</a></div>
 <p style="font-size:.9rem;color:var(--mut)" id="mailRow"></p></div>
 <div class="map rv" id="map"></div></div></div></section>
+
+<div class="md" id="donateModal" aria-hidden="true"><div class="mb" style="max-width:560px"><button class="x" id="donateClose" aria-label="বন্ধ">×</button>
+<h2 style="text-align:center;color:var(--g)">মাদ্রাসা ও মসজিদে দান করুন</h2>
+<p style="text-align:center;color:var(--mut)">আপনার সামর্থ্য অনুযায়ী অনুদানের পরিমাণ নির্বাচন করুন।</p>
+<label for="donateAmount">অনুদানের পরিমাণ (টাকা)</label><select id="donateAmount"><option value="100">১০০ টাকা</option><option value="200">২০০ টাকা</option><option value="500" selected>৫০০ টাকা</option><option value="1000">১,০০০ টাকা</option><option value="2000">২,০০০ টাকা</option><option value="5000">৫,০০০ টাকা</option><option value="custom">নিজের পরিমাণ লিখুন</option></select>
+<div id="customAmountWrap" style="display:none"><label for="customAmount">টাকার পরিমাণ</label><input id="customAmount" type="number" min="1" max="10000000" inputmode="numeric" placeholder="টাকার পরিমাণ লিখুন"></div>
+<label for="donateMethod">পেমেন্ট মাধ্যম</label><select id="donateMethod"><option value="bKash">bKash</option><option value="Nagad">Nagad</option></select>
+<div class="note"><b>Send Money করুন</b><p style="margin:6px 0">প্রিন্সিপাল: <b>01818646702</b> (8801818646702)</p><p style="margin:6px 0">অফিস: <b>01979646702</b> (8801979646702)</p><small>উপরের যেকোনো নম্বরে নির্বাচিত মাধ্যম দিয়ে Send Money করুন। টাকা পাঠানোর পর নিচে Transaction ID লিখুন।</small></div>
+<label for="donateTxn">Transaction ID</label><input id="donateTxn" type="text" maxlength="40" placeholder="Transaction ID লিখুন" autocomplete="off">
+<p id="donateError" class="err" role="alert"></p>
+<button class="btn b2" type="button" id="donateSubmit">Transaction ID WhatsApp-এ পাঠান</button>
+<p style="font-size:.85rem;color:var(--mut);margin-top:12px">নোট: Transaction ID পাঠানো মানেই পেমেন্ট নিশ্চিত হওয়া নয়। মাদ্রাসা কর্তৃপক্ষ যাচাই করে নিশ্চিত করবে।</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><a class="btn b4" id="donateOffice" target="_blank" rel="noopener">অফিস WhatsApp</a><a class="btn b4" id="donatePrincipal" target="_blank" rel="noopener">প্রিন্সিপাল WhatsApp</a></div>
+</div></div>
 </main>
 
 <footer><div class="wrap"><div class="fg">
@@ -465,4 +480,7 @@ function onScroll(){if(busy)return;busy=true;requestAnimationFrame(()=>{const m=
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 setTimeout(()=>$$(".hero .rv").forEach(e=>e.classList.add("in")),50);
 $$(".stats [data-c]").forEach(el=>{const t=+el.dataset.c;let n=0;const id=setInterval(()=>{n++;el.textContent=n.toLocaleString("bn-BD");if(n>=t)clearInterval(id)},90)});
+
+/* Donation flow: user submits Txn ID to the office for manual verification. */
+(()=>{const $=id=>document.getElementById(id);const modal=$("donateModal");if(!modal)return;const wa=n=>"https://wa.me/"+n;const office=CONFIG.officeWhatsApp,principal=CONFIG.principalWhatsApp;$("donateOffice").href=wa(office);$("donatePrincipal").href=wa(principal);const close=()=>{modal.classList.remove("on");document.body.style.overflow=""};$("donateOpen").onclick=()=>{modal.classList.add("on");document.body.style.overflow="hidden"};$("donateClose").onclick=close;modal.addEventListener("click",e=>{if(e.target===modal)close()});$("donateAmount").onchange=()=>{$("customAmountWrap").style.display=$("donateAmount").value==="custom"?"block":"none"};$("donateSubmit").onclick=()=>{const choice=$("donateAmount").value;const amount=choice==="custom"?Number($("customAmount").value):Number(choice);const txn=$("donateTxn").value.trim();const err=$("donateError");if(!Number.isFinite(amount)||amount<1||amount>10000000){err.textContent="সঠিক অনুদানের পরিমাণ লিখুন।";return}if(!txn||txn.length<4){err.textContent="সঠিক Transaction ID লিখুন।";return}err.textContent="";const method=$("donateMethod").value;const msg="আসসালামু আলাইকুম। মাদ্রাসা ও মসজিদের জন্য অনুদান পাঠিয়েছি।%0Aমাধ্যম: "+encodeURIComponent(method)+"%0Aপরিমাণ: "+encodeURIComponent(amount+" টাকা")+"%0ATransaction ID: "+encodeURIComponent(txn)+"%0Aঅনুগ্রহ করে পেমেন্ট যাচাই করে নিশ্চিত করবেন।";window.open(wa(office)+"?text="+msg,"_blank","noopener");};})();
 </script></body></html>
