@@ -485,8 +485,9 @@ $$(".stats [data-c]").forEach(el=>{const t=+el.dataset.c;let n=0;const id=setInt
   </div>
   <div id="donateDetails" style="display:none">
    <div class="note"><b id="donateMethod"></b> দিয়ে অফিসের নম্বরে Send Money করুন।<br><b style="font-size:1.25rem" id="donateNumber"></b><br>পরিমাণ: <b id="donateAmountView"></b> টাকা</div>
+   <a class="btn b2" id="openPayApp" href="#" style="margin-top:8px">bKash অ্যাপ খুলুন</a>
    <button type="button" class="btn b2" id="copyDonateNumber">অফিস নম্বর কপি করুন</button>
-   <p style="color:var(--mut);font-size:.92rem;margin-top:12px">নিজের bKash/Nagad অ্যাপ খুলে উপরের নম্বরে নির্ধারিত পরিমাণ পাঠান। কোনো Transaction ID এখানে দিতে হবে না।</p>
+   <p style="color:var(--mut);font-size:.92rem;margin-top:12px">অ্যাপ খুলে অফিস নম্বর ও অনুদানের পরিমাণ দেখে নিজে Send Money নিশ্চিত করুন। নিরাপত্তার জন্য PIN/OTP শুধু নিজের অ্যাপেই দিন। কোনো Transaction ID এখানে দিতে হবে না।</p>
    <button type="button" class="btn b6" id="donateBack">← পেমেন্ট মাধ্যম পরিবর্তন</button>
   </div>
  </div>
@@ -509,9 +510,16 @@ $$(".stats [data-c]").forEach(el=>{const t=+el.dataset.c;let n=0;const id=setInt
   if(!Number.isSafeInteger(n)||n<1){error.textContent="অনুগ্রহ করে সঠিক অনুদানের পরিমাণ লিখুন।";amount.focus();return}
   if(!/^01[3-9]\d{8}$/.test(number)){error.textContent="অফিসের পেমেন্ট নম্বরটি CONFIG-এ সঠিকভাবে সেট করা নেই।";return}
   error.textContent="";
-  document.getElementById("donateMethod").textContent=b.dataset.pay;
+  const method=b.dataset.pay;
+  document.getElementById("donateMethod").textContent=method;
   document.getElementById("donateNumber").textContent=number;
   document.getElementById("donateAmountView").textContent=n.toLocaleString("bn-BD");
+  const app=document.getElementById("openPayApp");
+  const pkg=method==="bKash"?"com.bKash.customerapp":"com.konasl.nagad";
+  const store="https://play.google.com/store/apps/details?id="+pkg;
+  app.textContent=method+" অ্যাপ খুলুন";
+  app.href="intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package="+pkg+";S.browser_fallback_url="+encodeURIComponent(store)+";end";
+  app.onclick=()=>{app.dataset.launching="1"};
   methods.style.display="none";details.style.display="block";
  }));
  document.getElementById("copyDonateNumber").addEventListener("click",async()=>{
