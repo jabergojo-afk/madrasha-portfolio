@@ -175,6 +175,7 @@ body.is-android-webview [data-app-download]{display:none!important}
 <a class="btn b5" data-fb target="_blank" rel="noopener">ফেসবুক পেজ দেখুন</a>
 <a class="btn b3" href="#contact">যোগাযোগ করুন</a>
 <a class="btn b4" data-wa="office" target="_blank" rel="noopener">WhatsApp</a>
+<button class="btn b1" type="button" data-donate>মাদ্রাসা মসজিদে দান করুন</button>
 </div>
 <div class="stats"><div><b data-c="4">৪</b><span>শিক্ষা বিভাগ</span></div><div><b data-c="11">১১</b><span>কিতাব জামাত</span></div><div><b data-c="4">৪</b><span>হিফজ অপশন</span></div></div>
 </div></div></section>
@@ -466,4 +467,61 @@ function onScroll(){if(busy)return;busy=true;requestAnimationFrame(()=>{const m=
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 setTimeout(()=>$$(".hero .rv").forEach(e=>e.classList.add("in")),50);
 $$(".stats [data-c]").forEach(el=>{const t=+el.dataset.c;let n=0;const id=setInterval(()=>{n++;el.textContent=n.toLocaleString("bn-BD");if(n>=t)clearInterval(id)},90)});
-</script></body></html>
+</script>
+<div class="md" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+ <div class="mb" style="max-width:560px">
+  <button class="x" type="button" id="donateClose" aria-label="বন্ধ করুন">×</button>
+  <h2 id="donateTitle" style="color:var(--g);text-align:center">মাদ্রাসা ও মসজিদে দান করুন</h2>
+  <p style="text-align:center;color:var(--mut)">আপনার সামর্থ্য অনুযায়ী অনুদানের পরিমাণ লিখুন।</p>
+  <label for="donateAmount">অনুদানের পরিমাণ (টাকা)</label>
+  <input id="donateAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="যেমন: ৫০০">
+  <span class="err" id="donateError"></span>
+  <div id="donateMethods">
+   <p style="font-weight:600;margin:18px 0 8px">পেমেন্ট মাধ্যম নির্বাচন করুন</p>
+   <div class="opts">
+    <button type="button" class="opt" data-pay="bKash">বিকাশ (bKash)</button>
+    <button type="button" class="opt" data-pay="Nagad">নগদ (Nagad)</button>
+   </div>
+  </div>
+  <div id="donateDetails" style="display:none">
+   <div class="note"><b id="donateMethod"></b> দিয়ে অফিসের নম্বরে Send Money করুন।<br><b style="font-size:1.25rem" id="donateNumber"></b><br>পরিমাণ: <b id="donateAmountView"></b> টাকা</div>
+   <button type="button" class="btn b2" id="copyDonateNumber">অফিস নম্বর কপি করুন</button>
+   <p style="color:var(--mut);font-size:.92rem;margin-top:12px">নিজের bKash/Nagad অ্যাপ খুলে উপরের নম্বরে নির্ধারিত পরিমাণ পাঠান। কোনো Transaction ID এখানে দিতে হবে না।</p>
+   <button type="button" class="btn b6" id="donateBack">← পেমেন্ট মাধ্যম পরিবর্তন</button>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+ const modal=document.getElementById("donateModal"); if(!modal)return;
+ const number=(CONFIG.officeWhatsApp||"").replace(/^88/,"");
+ const amount=document.getElementById("donateAmount"), error=document.getElementById("donateError");
+ const details=document.getElementById("donateDetails"), methods=document.getElementById("donateMethods");
+ const close=()=>{modal.classList.remove("on");document.body.style.overflow=""};
+ document.querySelectorAll("[data-donate]").forEach(b=>b.addEventListener("click",()=>{
+  modal.classList.add("on");document.body.style.overflow="hidden";
+  details.style.display="none";methods.style.display="block";error.textContent="";amount.value="";
+ }));
+ document.getElementById("donateClose").addEventListener("click",close);
+ modal.addEventListener("click",e=>{if(e.target===modal)close()});
+ document.querySelectorAll("[data-pay]").forEach(b=>b.addEventListener("click",()=>{
+  const n=Number(amount.value);
+  if(!Number.isSafeInteger(n)||n<1){error.textContent="অনুগ্রহ করে সঠিক অনুদানের পরিমাণ লিখুন।";amount.focus();return}
+  if(!/^01[3-9]\d{8}$/.test(number)){error.textContent="অফিসের পেমেন্ট নম্বরটি CONFIG-এ সঠিকভাবে সেট করা নেই।";return}
+  error.textContent="";
+  document.getElementById("donateMethod").textContent=b.dataset.pay;
+  document.getElementById("donateNumber").textContent=number;
+  document.getElementById("donateAmountView").textContent=n.toLocaleString("bn-BD");
+  methods.style.display="none";details.style.display="block";
+ }));
+ document.getElementById("copyDonateNumber").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(number)}
+  catch(e){const t=document.createElement("textarea");t.value=number;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}
+  document.getElementById("copyDonateNumber").textContent="নম্বর কপি হয়েছে";
+ });
+ document.getElementById("donateBack").addEventListener("click",()=>{details.style.display="none";methods.style.display="block"});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("on"))close()});
+})();
+</script>
+
+</body></html>
