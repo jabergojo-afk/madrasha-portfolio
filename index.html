@@ -466,7 +466,7 @@ $("#rsub").onclick=async()=>{const m=$("#rmsg");m.style.display="block";if(!rate
 /* admission */
 const md=$("#md");let sel={d:null,c:null};
 function step(n){["st1","st2","payStep","f"].forEach((id,i)=>$("#"+id).style.display=i+1==n?"block":"none");$("#done").style.display="none";[1,2,3,4].forEach(i=>$("#s"+i).classList.toggle("on",i<=n));md.scrollTop=0}
-function openM(pre){md.classList.add("on");document.body.style.overflow="hidden";$("#f").reset();$("#prev").style.display="none";if(pre!=null)pickD(names[pre]);else step(1)}
+function openM(pre){md.classList.add("on");document.body.style.overflow="hidden";$("#f").reset();$("#payMethod").value="";$("#transactionId").value="";$("#e_tx").textContent="";$("#prev").style.display="none";$("#prev2").style.display="none";if(pre!=null)pickD(names[pre]);else step(1)}
 function closeM(){md.classList.remove("on");document.body.style.overflow=""}
 $("#o1").innerHTML=names.map(n=>`<button class="opt" data-d="${n}">${n}</button>`).join("");
 function pickD(n){sel={d:n,c:null};$("#t2").textContent="ধাপ ২: "+(n=="হিফজ বিভাগ"?"হিফজের অবস্থা নির্বাচন করুন":n=="কিতাব বিভাগ"?"জামাত নির্বাচন করুন":"শ্রেণি নির্বাচন করুন")+" ("+n+")";$("#o2").innerHTML=DIV[n].c.map(c=>`<button class="opt" data-c="${c}">${c}</button>`).join("");step(2)}
