@@ -314,9 +314,24 @@ body.is-android-webview [data-app-download]{display:none!important}
 <div class="toast" id="toast"></div>
 
 <div class="md" id="md"><div class="mb"><button class="x" id="mx" aria-label="বন্ধ">×</button>
-<h2 style="text-align:center;color:var(--g)">ভর্তি আবেদন ফর্ম</h2><div class="steps"><i class="on" id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+<h2 style="text-align:center;color:var(--g)">ভর্তি আবেদন ফর্ম</h2><div class="steps"><i class="on" id="s1"></i><i id="s2"></i><i id="s3"></i><i id="s4"></i></div>
 <div id="st1"><h3>ধাপ ১: বিভাগ নির্বাচন করুন</h3><div class="opts" id="o1"></div></div>
 <div id="st2" style="display:none"><h3 id="t2"></h3><div class="opts" id="o2"></div><button class="btn b6" id="b2" style="margin-top:14px">← পিছনে</button></div>
+<div id="payStep" style="display:none">
+<h3>ধাপ ৩: ভর্তি ফি পরিশোধ</h3>
+<div class="note"><b>সর্বমোট ভর্তি ফি: ২,১০০ টাকা</b><br>ভর্তি ফি ২,০০০ টাকা + ফরম ফি ১০০ টাকা। নিচের অফিস নম্বরে Send Money করুন।</div>
+<div class="card" style="margin:12px 0">
+<label for="payMethod">পেমেন্ট মাধ্যম নির্বাচন করুন <span class="req">*</span></label>
+<select id="payMethod"><option value="">নির্বাচন করুন</option><option value="bKash">বিকাশ (bKash)</option><option value="Nagad">নগদ (Nagad)</option></select>
+<p style="margin:10px 0 4px">অফিসের পেমেন্ট নম্বর</p><h3 style="font-size:1.5rem;margin:0" id="admissionPayNumber">০১৯৭৯-৬৪৬৭০২</h3>
+<button type="button" class="btn b6" id="copyAdmissionPay">নম্বর কপি করুন</button>
+<p style="color:var(--mut);font-size:.9rem;margin:8px 0 0">পেমেন্ট করার পর Transaction ID লিখুন। শুধু ID দিলেই পেমেন্ট স্বয়ংক্রিয়ভাবে নিশ্চিত হয় না; অফিস কর্তৃপক্ষ লেনদেন যাচাই করবেন।</p>
+<label for="transactionId">Transaction ID <span class="req">*</span></label>
+<input id="transactionId" maxlength="64" autocomplete="off" placeholder="পেমেন্টের Transaction ID লিখুন">
+<span class="err" id="e_tx"></span>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn b6" id="payBack">← পিছনে</button><button type="button" class="btn b2" id="toForm">পেমেন্ট তথ্য দিয়ে ফরম পূরণ করুন →</button></div>
+</div>
 <form id="f" style="display:none" novalidate>
 <div class="note" id="sel"></div>
 <div class="two"><div><label for="sn">শিক্ষার্থীর নাম <span class="req">*</span></label><input id="sn" maxlength="80" autocomplete="off"><span class="err" id="e_sn"></span></div>
@@ -450,14 +465,16 @@ $("#rsub").onclick=async()=>{const m=$("#rmsg");m.style.display="block";if(!rate
  m.innerHTML=`মতামতটি পাঠাতে নিচের বাটনে চাপুন।<br><a class="btn b4" target="_blank" rel="noopener" href="https://wa.me/${num(CONFIG.officeWhatsApp)}?text=${encodeURIComponent(t)}">WhatsApp-এ পাঠান</a>`};
 /* admission */
 const md=$("#md");let sel={d:null,c:null};
-function step(n){["st1","st2","f"].forEach((id,i)=>$("#"+id).style.display=i+1==n?"block":"none");$("#done").style.display="none";[1,2,3].forEach(i=>$("#s"+i).classList.toggle("on",i<=n));md.scrollTop=0}
+function step(n){["st1","st2","payStep","f"].forEach((id,i)=>$("#"+id).style.display=i+1==n?"block":"none");$("#done").style.display="none";[1,2,3,4].forEach(i=>$("#s"+i).classList.toggle("on",i<=n));md.scrollTop=0}
 function openM(pre){md.classList.add("on");document.body.style.overflow="hidden";$("#f").reset();$("#prev").style.display="none";if(pre!=null)pickD(names[pre]);else step(1)}
 function closeM(){md.classList.remove("on");document.body.style.overflow=""}
 $("#o1").innerHTML=names.map(n=>`<button class="opt" data-d="${n}">${n}</button>`).join("");
 function pickD(n){sel={d:n,c:null};$("#t2").textContent="ধাপ ২: "+(n=="হিফজ বিভাগ"?"হিফজের অবস্থা নির্বাচন করুন":n=="কিতাব বিভাগ"?"জামাত নির্বাচন করুন":"শ্রেণি নির্বাচন করুন")+" ("+n+")";$("#o2").innerHTML=DIV[n].c.map(c=>`<button class="opt" data-c="${c}">${c}</button>`).join("");step(2)}
 $$("#o1 .opt").forEach(b=>b.onclick=()=>pickD(b.dataset.d));
 $("#o2").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;sel.c=b.dataset.c;$("#sel").innerHTML="নির্বাচিত বিভাগ: <b>"+esc(sel.d)+"</b> — শ্রেণি/জামাত: <b>"+esc(sel.c)+"</b>";step(3)};
-$("#b2").onclick=()=>step(1);$("#b3").onclick=()=>step(2);$("#mx").onclick=closeM;
+$("#b2").onclick=()=>step(1);$("#b3").onclick=()=>step(3);$("#payBack").onclick=()=>step(2);$("#mx").onclick=closeM;
+$("#copyAdmissionPay").onclick=async()=>{const n=CONFIG.officeWhatsApp.replace(/^88/,"");try{await navigator.clipboard.writeText(n)}catch(e){const t=document.createElement("textarea");t.value=n;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}toast("অফিস নম্বর কপি হয়েছে।")};
+$("#toForm").onclick=()=>{const method=$("#payMethod").value,tx=$("#transactionId").value.trim();$("#e_tx").textContent="";if(!method){toast("পেমেন্ট মাধ্যম নির্বাচন করুন।");$("#payMethod").focus();return}if(!/^[A-Za-z0-9-]{6,64}$/.test(tx)){$("#e_tx").textContent="সঠিক Transaction ID লিখুন (কমপক্ষে ৬ অক্ষর)।";$("#transactionId").focus();return}step(4)};
 $$("[data-adm]").forEach(b=>b.addEventListener("click",()=>{$("#nav").classList.remove("open");openM(b.dataset.pre!==undefined?+b.dataset.pre:null)}));
 const bn2en=s=>s.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
 $("#sp").onchange=e=>{const f=e.target.files[0],p=$("#prev2");if(f&&/^image\//.test(f.type)){p.src=URL.createObjectURL(f);p.style.display="block"}else p.style.display="none"};
@@ -469,11 +486,11 @@ $("#f").onsubmit=async e=>{e.preventDefault();let ok=true;const set=(k,m)=>{$("#
  set("pa",v("pa").length>=5?"":"পরিবারের ঠিকানা লিখুন।");set("ca",v("ca").length>=5?"":"বর্তমান ঠিকানা লিখুন।");
  const f=$("#pf").files[0];let pe=!f?"জন্ম নিবন্ধন সনদের ছবি আপলোড করা আবশ্যক।":!/^image\/(jpeg|png|webp)$/.test(f.type)?"শুধু JPG, PNG বা WebP ছবি দিন।":f.size>6e6?"ছবি ৬MB-এর কম হতে হবে।":"";if(!pe)pe=await imgCheck(f);set("pf",pe);const sf=$("#sp").files[0];set("sp",!sf?"শিক্ষার্থীর ছবি আপলোড করুন।":!/^image\/(jpeg|png|webp)$/.test(sf.type)?"শুধু JPG, PNG বা WebP ছবি দিন।":sf.size>3e6?"ছবি ৩MB-এর কম হতে হবে।":"");
  if(!sel.d||!sel.c){toast("বিভাগ ও শ্রেণি নির্বাচন করুন।");return}if(!ok)return;
- const fd=new FormData();fd.append("division",sel.d);fd.append("class",sel.c);fd.append("student",v("sn"));fd.append("guardian",v("gn"));fd.append("phone",p);fd.append("permanentAddress",v("pa"));fd.append("currentAddress",v("ca"));fd.append("extra",v("ex"));fd.append("birthCertificate",f);fd.append("photo",sf);
+ const fd=new FormData();fd.append("division",sel.d);fd.append("class",sel.c);fd.append("student",v("sn"));fd.append("guardian",v("gn"));fd.append("phone",p);fd.append("permanentAddress",v("pa"));fd.append("currentAddress",v("ca"));fd.append("extra",v("ex"));fd.append("paymentMethod",$("#payMethod").value);fd.append("transactionId",$("#transactionId").value.trim());fd.append("admissionFee","2000");fd.append("formFee","100");fd.append("totalFee","2100");fd.append("birthCertificate",f);fd.append("photo",sf);
  const r=await API.submitAdmission(fd);const d=$("#done");["st1","st2","f"].forEach(i=>$("#"+i).style.display="none");d.style.display="block";
  if(r.ok)d.innerHTML='<h3 style="color:var(--g)">জাযাকাল্লাহ!</h3><p>আপনার ভর্তি আবেদন সফলভাবে গ্রহণ করা হয়েছে। প্রয়োজনীয় তথ্য যাচাইয়ের জন্য মাদরাসা কর্তৃপক্ষ আপনার সাথে যোগাযোগ করবে।</p>';
- else{const msg=`আসসালামু আলাইকুম। ভর্তি আবেদন:\nশিক্ষার্থী: ${v("sn")}\nঅভিভাবক: ${v("gn")}\nমোবাইল: ${p}\nবিভাগ: ${sel.d}\nশ্রেণি/জামাত: ${sel.c}\nস্থায়ী ঠিকানা: ${v("pa")}\nবর্তমান ঠিকানা: ${v("ca")}`+(v("ex")?`\nঅতিরিক্ত: ${v("ex")}`:"");const w=num(CONFIG.officeWhatsApp);
-  d.innerHTML='<h3>ফর্মের তথ্য যাচাই সম্পন্ন</h3><div class="note">অনলাইন আবেদন সংরক্ষণের সার্ভার এখনও সংযুক্ত নয়, তাই আবেদনটি মাদরাসায় স্বয়ংক্রিয়ভাবে পাঠানো হয়নি। নিচের বাটনে WhatsApp-এ তথ্য পাঠিয়ে আবেদন সম্পন্ন করুন (শিক্ষার্থীর ছবি ও জন্ম নিবন্ধন সনদের ছবি আলাদাভাবে পাঠাতে হবে)।</div>'+(w?`<a class="btn b4" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(msg)}">WhatsApp-এ আবেদন পাঠান</a>`:'<p>অফিসের WhatsApp নম্বর শীঘ্রই যুক্ত হবে। ততক্ষণ ফোনে যোগাযোগ করুন: '+esc(CONFIG.phone)+'</p>')}};
+ else{const msg=`আসসালামু আলাইকুম। ভর্তি আবেদন:\nশিক্ষার্থী: ${v("sn")}\nঅভিভাবক: ${v("gn")}\nমোবাইল: ${p}\nবিভাগ: ${sel.d}\nশ্রেণি/জামাত: ${sel.c}\nস্থায়ী ঠিকানা: ${v("pa")}\nবর্তমান ঠিকানা: ${v("ca")}\nভর্তি ফি: ২০০০ টাকা\nফরম ফি: ১০০ টাকা\nমোট: ২১০০ টাকা\nপেমেন্ট মাধ্যম: ${$("#payMethod").value}\nTransaction ID: ${$("#transactionId").value.trim()}\nপেমেন্ট অবস্থা: অফিস কর্তৃক যাচাই সাপেক্ষে`+(v("ex")?`\nঅতিরিক্ত: ${v("ex")}`:"");const w=num(CONFIG.officeWhatsApp);
+  d.innerHTML='<h3>আবেদন প্রস্তুত হয়েছে</h3><div class="note">আপনার ভর্তি ও পেমেন্টের তথ্য অফিসে WhatsApp-এ পাঠানো হচ্ছে। Transaction ID ও পেমেন্টের পরিমাণ অফিস কর্তৃপক্ষ যাচাই করে আবেদন নিশ্চিত করবেন। শিক্ষার্থীর ছবি ও জন্ম নিবন্ধন সনদের ছবি WhatsApp চ্যাটে আলাদাভাবে সংযুক্ত করুন।</div>'+(w?`<a class="btn b4" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(msg)}">অফিস WhatsApp-এ আবেদন পাঠান</a>`:'<p>অফিসের WhatsApp নম্বর CONFIG-এ সেট করা নেই।</p>');if(w)location.href="https://wa.me/"+w+"?text="+encodeURIComponent(msg)}};
 /* ===== রেজাল্ট — নতুন/হালনাগাদ ফলাফল এই RESULTS অবজেক্টে যোগ করুন =====
  গঠন: RESULTS["বিভাগ"]["শ্রেণি/জামাত"]=[{exam:"পরীক্ষার নাম",date:"তারিখ",headers:["রোল","নাম","নম্বর"],rows:[["১","...","..."]],image:"https://...(ঐচ্ছিক)",file:"https://...(ঐচ্ছিক PDF)"}]
  কোনো শ্রেণির তালিকা খালি বা অনুপস্থিত থাকলে "এখনো রেজাল্ট প্রকাশিত হয়নি" দেখাবে। */
