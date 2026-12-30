@@ -464,15 +464,15 @@ $("#rsub").onclick=async()=>{const m=$("#rmsg");m.style.display="block";if(!rate
  const t=`মাদরাসা সম্পর্কে মতামত: ${rate}/৫ স্টার\n${$("#rv").value.trim().slice(0,500)}`;
  m.innerHTML=`মতামতটি পাঠাতে নিচের বাটনে চাপুন।<br><a class="btn b4" target="_blank" rel="noopener" href="https://wa.me/${num(CONFIG.officeWhatsApp)}?text=${encodeURIComponent(t)}">WhatsApp-এ পাঠান</a>`};
 /* admission */
-const md=$("#md");let sel={d:null,c:null};
-function step(n){["st1","st2","payStep","f"].forEach((id,i)=>$("#"+id).style.display=i+1==n?"block":"none");$("#done").style.display="none";[1,2,3,4].forEach(i=>$("#s"+i).classList.toggle("on",i<=n));md.scrollTop=0}
-function openM(pre){md.classList.add("on");document.body.style.overflow="hidden";$("#f").reset();$("#payMethod").value="";$("#transactionId").value="";$("#e_tx").textContent="";$("#prev").style.display="none";$("#prev2").style.display="none";if(pre!=null)pickD(names[pre]);else step(1)}
+const md=$("#md");let sel={d:null,c:null};let paymentConfirmed=false;
+function step(n){["st1","st2","f","payStep"].forEach((id,i)=>$("#"+id).style.display=i+1==n?"block":"none");$("#done").style.display="none";[1,2,3,4].forEach(i=>$("#s"+i).classList.toggle("on",i<=n));md.scrollTop=0}
+function openM(pre){paymentConfirmed=false;md.classList.add("on");document.body.style.overflow="hidden";$("#f").reset();$("#payMethod").value="";$("#transactionId").value="";$("#e_tx").textContent="";$("#prev").style.display="none";$("#prev2").style.display="none";if(pre!=null)pickD(names[pre]);else step(1)}
 function closeM(){md.classList.remove("on");document.body.style.overflow=""}
 $("#o1").innerHTML=names.map(n=>`<button class="opt" data-d="${n}">${n}</button>`).join("");
 function pickD(n){sel={d:n,c:null};$("#t2").textContent="ধাপ ২: "+(n=="হিফজ বিভাগ"?"হিফজের অবস্থা নির্বাচন করুন":n=="কিতাব বিভাগ"?"জামাত নির্বাচন করুন":"শ্রেণি নির্বাচন করুন")+" ("+n+")";$("#o2").innerHTML=DIV[n].c.map(c=>`<button class="opt" data-c="${c}">${c}</button>`).join("");step(2)}
 $$("#o1 .opt").forEach(b=>b.onclick=()=>pickD(b.dataset.d));
 $("#o2").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;sel.c=b.dataset.c;$("#sel").innerHTML="নির্বাচিত বিভাগ: <b>"+esc(sel.d)+"</b> — শ্রেণি/জামাত: <b>"+esc(sel.c)+"</b>";step(3)};
-$("#b2").onclick=()=>step(1);$("#b3").onclick=()=>step(3);$("#payBack").onclick=()=>step(2);$("#mx").onclick=closeM;
+$("#b2").onclick=()=>step(1);$("#b3").onclick=()=>step(2);$("#payBack").onclick=()=>step(3);$("#mx").onclick=closeM;
 $("#copyAdmissionPay").onclick=async()=>{const n=CONFIG.officeWhatsApp.replace(/^88/,"");try{await navigator.clipboard.writeText(n)}catch(e){const t=document.createElement("textarea");t.value=n;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}toast("অফিস নম্বর কপি হয়েছে।")};
 $("#toForm").onclick=()=>{const method=$("#payMethod").value,tx=$("#transactionId").value.trim();$("#e_tx").textContent="";if(!method){toast("পেমেন্ট মাধ্যম নির্বাচন করুন।");$("#payMethod").focus();return}if(!/^[A-Za-z0-9-]{6,64}$/.test(tx)){$("#e_tx").textContent="সঠিক Transaction ID লিখুন (কমপক্ষে ৬ অক্ষর)।";$("#transactionId").focus();return}paymentConfirmed=true;$("#f").requestSubmit()};
 $$("[data-adm]").forEach(b=>b.addEventListener("click",()=>{$("#nav").classList.remove("open");openM(b.dataset.pre!==undefined?+b.dataset.pre:null)}));
